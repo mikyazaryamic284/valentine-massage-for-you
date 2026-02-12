@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(180deg, #ffd6e8, #fff0f7);
+  text-align: center;
+  color: #b30059;
+  overflow-x: hidden;
+}
+
+/* Falling animation */
+.falling {
+  position: fixed;
+  top: -50px;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 0;
+}
+
+@keyframes fall {
+  from { transform: translateY(-50px); opacity: 1; }
+  to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Pages */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Buttons */
+button {
+  padding: 14px 26px;
+  margin: 10px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover { transform: scale(1.05); }
+
+.yes { background: #ff5fa2; color: white; }
+.no { background: #ffe6f0; }
+.gift { background: #ff8fc7; color: white; }
+
+/* Card */
+.card {
+  background: #fff0f7;
+  padding: 25px;
+  border-radius: 25px;
+  max-width: 520px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hearts { font-size: 32px; }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Hey there 💕</h1>
+  <h2>Will you be my Valentine?</h2>
+  <p class="hearts">💖 💕 💗</p>
+
+  <button class="yes" onclick="nextPage('page2')">Yes of course 💘</button>
+  <button class="no" id="noBtn">No thank you</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Yay, you said yes! 💘</h1>
+  <p>I made all these for you</p>
+
+  <button class="gift" onclick="nextPage('letter')">💌 Gift 1</button>
+  <button class="gift" onclick="nextPage('roses')">🌹 Gift 2</button>
+  <button class="gift" onclick="nextPage('music')">🎶 Gift 3</button>
+</div>
+
+<!-- GIFT 1 : LOVE LETTER -->
+<div class="page" id="letter">
+  <div class="card">
+    <h2>Words from the Heart 💞</h2>
+    <p>
+      To someone truly special,<br><br>
+      Thank you for being part of my life and making it brighter in your own way.
+      Your presence brings comfort, positivity, and meaning to every moment we share.<br><br>
+      I appreciate the kindness you show, the support you give,
+      and the way you make people feel valued and understood.<br><br>
+      Having you in my life is something I am truly grateful for.<br><br>
+      <strong>You matter more than you may ever realize.</strong>
+    </p>
+    <button onclick="nextPage('page2')">⬅ Back</button>
+  </div>
+</div>
+
+<!-- GIFT 2 : ROSES -->
+<div class="page" id="roses">
+  <h2>Your Rose Bouquet 🌹</h2>
+
+  <div class="bouquet-container">
+    <div class="bubble b1">You matter more than you realize</div>
+    <div class="bubble b2">Thank you for being part of my life</div>
+    <div class="bubble b3">You bring comfort and positivity</div>
+    <div class="bubble b4">You are truly appreciated</div>
+
+    <div class="bouquet">💐</div>
+  </div>
+
+  <p class="hearts">💖 💕 💗 💕 💖</p>
+  <button onclick="nextPage('page2')">⬅ Back</button>
+</div>
+
+<style>
+/* =======================
+   GIFT 2 : ROSES (HP ONLY)
+   ======================= */
+
+#roses .bouquet-container {
+  position: relative;
+  width: 260px;
+  height: 340px;
+  margin: 30px auto;
+}
+
+#roses .bouquet {
+  font-size: 110px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* BUBBLE PERSEGI PANJANG */
+#roses .bubble {
+  position: absolute;
+  background: #ffffff;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  width: 200px;              /* kunci agar tidak memanjang ke bawah */
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  z-index: 2;
+
+  white-space: normal;
+  word-break: normal;
+}
+
+/* POSISI BUBBLE (VERTIKAL RAPI) */
+#roses .b1 { top: 0; left: 50%; transform: translateX(-50%); }
+#roses .b2 { top: 65px; left: 50%; transform: translateX(-50%); }
+#roses .b3 { bottom: 65px; left: 50%; transform: translateX(-50%); }
+#roses .b4 { bottom: 0; left: 50%; transform: translateX(-50%); }
+</style>
+
+
+<!-- GIFT 3 : MUSIC -->
+<div class="page" id="music">
+  <h2>A Song For You 🎶</h2>
+  <p><strong>Best Part – Daniel Caesar,H.E.R.</strong></p>
+
+  <iframe
+    data-testid="embed-iframe"
+    style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/1Q7EgiMOuwDcB0PJC6AzON?utm_source=generator"
+    width="100%"
+    height="352"
+    frameBorder="0"
+    allowfullscreen=""
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
+
+  <button onclick="nextPage('page2')">⬅ Back</button>
+</div>
+
+<script>
+function nextPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* No button escape */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+/* Falling hearts */
+function createFalling() {
+  const symbols = ["💖", "💕", "🌹"];
+  const el = document.createElement("div");
+  el.className = "falling";
+  el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = 20 + Math.random() * 25 + "px";
+  el.style.animationDuration = 4 + Math.random() * 4 + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 9000);
+}
+
+setInterval(createFalling, 300);
+</script>
+
+</body>
+</html>
